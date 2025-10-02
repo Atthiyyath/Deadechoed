@@ -16,6 +16,8 @@ struct FInputActionValue;
 
 DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
 
+class UAudioCaptureComponent;
+
 UCLASS(config=Game)
 class ADeadechoedCharacter : public ACharacter
 {
@@ -39,6 +41,9 @@ class ADeadechoedCharacter : public ACharacter
 	
 public:
 	ADeadechoedCharacter();
+
+	UPROPERTY(BlueprintReadWrite,EditAnywhere)
+	UAudioCaptureComponent* AudioCapture;
 
 protected:
 	virtual void BeginPlay();
